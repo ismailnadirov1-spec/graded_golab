@@ -20,11 +20,11 @@ func ChunkCount(n int) int {
 	for k*k < n {
 		k++
 	}
-	if k<4 {
+	if k < 4 {
 		return 4
 	}
 	return k
-	
+
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
@@ -66,8 +66,21 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return []int{}
+	}
+	current := chunks
+	for len(current) > 1 {
+		next := make([][]int, 0, (len(current)+1)/2)
+		for i := 0; i+1 < len(current); i += 2 {
+			next = append(next, MergeTwo(current[i], current[i+1]))
+		}
+		if len(current)%2 == 1 {
+			next = append(next, current[len(current)-1])
+		}
+		current = next
+	}
+	return MergeTwo(current[0], nil)
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
